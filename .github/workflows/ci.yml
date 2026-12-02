@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9.4.0 site/index.html
+
+      - name: Check that every link is relative (the site runs under a sub-path)
+        run: |
+          if grep -nE '(href|src|srcset)="/[^/]' site/index.html; then echo "Found a root-absolute URL"; exit 1; fi
+          if grep -nE 'url\(/' site/assets/css/site.css; then echo "Found a root-absolute URL in CSS"; exit 1; fi
+
+      - name: Build the Docker image
+        run: docker build --build-arg SITE_URL=http://localhost:8080/portfolio -t portfolio:ci .
+
+      - name: Smoke test under /portfolio/
+        run: |
+          docker run -d --name portfolio -p 8080:8080 portfolio:ci
+          for i in $(seq 1 20); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
+          curl -fsS http://localhost:8080/portfolio/ | grep -q "Ahmed Nagi"
+          for path in assets/css/site.css assets/js/site.js assets/fonts/archivo-latin-var.woff2 \
+                      assets/img/ahmed-nagi-720.webp assets/img/og-image.jpg \
+                      assets/cv/Ahmed_Nagi_Backend_Developer_DotNet_CV.pdf \
+                      assets/cv/Ahmed_Nagi_Backend_Developer_Laravel_CV.pdf robots.txt sitemap.xml; do
+            curl -fsS -o /dev/null "http://localhost:8080/portfolio/$path" || { echo "Missing $path"; exit 1; }
+          done
+          curl -fsSI http://localhost:8080/portfolio/ | grep -qi "content-security-policy"
+          echo "Site serves correctly under /portfolio/"
