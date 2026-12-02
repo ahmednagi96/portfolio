@@ -1,7 +1,7 @@
 /* VOICE   work: read by recruiters, tech leads and clients; calm, exact, confident
    IDEA    an engineering drawing set that is running: blueprint sheets where data visibly moves
    PICTURE the live checkout saga, plus messages flowing across the blueprint grid behind the photo
-   COLOUR  blueprint blue ground, white ink, plus two accents with fixed jobs: signal cyan = data moving (flow, packets,
+   COLOUR  blueprint blue ground, white ink, a midnight band for the flagship and footer, plus two accents with fixed jobs: signal cyan = data moving (flow, packets,
            progress, education bars), violet = emphasis (figures, project bars, hire band). Together they form one
            cyan-to-violet gradient used in a few places only. Green, amber, red stay reserved for system state.
    TYPE    Geist for everything, Geist Mono for code identifiers; product-company scale (72 / 44 / 20 / 16)
@@ -28,6 +28,7 @@
   --sheet: #183a73;
   --sheet-deep: #102c5c;
   --sheet-node: #0e2752;
+  --night: #0a1530;
   --ink: #ffffff;
   --ink-2: #c3d2ec;
   --ink-3: #9fb4d8;
@@ -86,6 +87,9 @@ button { font: inherit; color: inherit; }
 .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 .band { padding-block: clamp(64px, 8vw, 120px); border-top: 1px solid var(--rule); }
 .band-deep { background: var(--sheet-deep); }
+.band-night { position: relative; background: var(--night); border-top-color: rgba(255, 255, 255, 0.08); overflow: clip; }
+.band-night::before { content: ""; position: absolute; top: -260px; left: 50%; width: min(1100px, 120vw); height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(183, 163, 255, 0.16), rgba(94, 231, 240, 0.05) 60%, transparent); pointer-events: none; }
+.band-night > .wrap { position: relative; }
 .band-paper { background: var(--paper); color: var(--paper-ink); border-top: 0; }
 
 /* Type */
@@ -394,7 +398,7 @@ p { max-width: 68ch; text-wrap: pretty; }
 @media (max-width: 420px) { .contact-list li { grid-template-columns: minmax(0, 1fr); } }
 
 /* Footer */
-.foot { background: var(--sheet-deep); border-top: 1px solid var(--rule); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-xs); color: var(--ink-3); }
+.foot { background: var(--night); border-top: 1px solid var(--rule); padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-xs); color: var(--ink-3); }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
 .foot a { color: var(--ink-2); }
 
