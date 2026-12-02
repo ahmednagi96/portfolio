@@ -293,16 +293,20 @@ p { max-width: 68ch; text-wrap: pretty; }
 
 /* Problems table */
 .scroll { overflow-x: auto; }
+/* Rows get 12px of inner space on both sides so the hover tint never touches the text;
+   the wrapper steps out by the same 12px so the text stays aligned with the heading. */
+#problems .scroll { margin-inline: -12px; }
 .ptable { width: 100%; border-collapse: collapse; font-size: 15px; }
 .ptable th { text-align: left; font-size: var(--fs-xs); font-weight: 500; color: var(--ink-3); padding: 0 24px 12px 0; }
 .ptable td { padding: 18px 24px 18px 0; border-top: 1px solid var(--rule); vertical-align: top; color: var(--ink-2); }
 .ptable tbody tr { transition: background-color .2s; }
-.ptable tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+.ptable tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+.ptable th:first-child, .ptable td:first-child { padding-left: 12px; }
 .ptable td:first-child { width: 34%; color: var(--ink); font-weight: 550; }
-.ptable td:last-child { width: 20%; padding-right: 0; color: var(--ink); font-size: 14px; }
+.ptable td:last-child { width: 20%; padding-right: 12px; color: var(--ink); font-size: 14px; }
 @media (max-width: 700px) {
   .ptable thead { display: none; }
-  .ptable tr { display: grid; gap: 8px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  .ptable tr { display: grid; gap: 8px; padding: 18px 12px; border-top: 1px solid var(--rule); }
   .ptable td, .ptable td:first-child, .ptable td:last-child { display: block; width: auto; padding: 0; border: 0; }
   .ptable td:not(:first-child)::before { content: attr(data-l); display: block; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
 }
