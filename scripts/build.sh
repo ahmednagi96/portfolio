@@ -15,6 +15,11 @@ OUT="${OUT_DIR:-$ROOT/dist}"
 SITE_URL="${1:-${SITE_URL:-}}"
 SITE_URL="${SITE_URL%/}"
 
+# Start from an empty output folder so files removed from site/ do not linger in a deploy.
+case "$OUT" in
+  ""|/|"$ROOT"|"$SRC") echo "Refusing to clean OUT_DIR=$OUT" >&2; exit 1 ;;
+esac
+rm -rf "$OUT"
 mkdir -p "$OUT"
 cp -R "$SRC/." "$OUT/"
 

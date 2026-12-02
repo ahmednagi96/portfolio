@@ -34,7 +34,9 @@ jobs:
           docker run -d --name portfolio -p 8080:8080 portfolio:ci
           for i in $(seq 1 20); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
           curl -fsS http://localhost:8080/portfolio/ | grep -q "Ahmed Nagi"
-          for path in assets/css/site.css assets/js/site.js assets/fonts/archivo-latin-var.woff2 \
+          for path in assets/css/site.css assets/js/boot.js assets/js/site.js \
+                      assets/vendor/gsap.min.js assets/vendor/ScrollTrigger.min.js assets/vendor/SplitText.min.js \
+                      assets/fonts/geist-latin-var.woff2 assets/fonts/geist-mono-latin-var.woff2 \
                       assets/img/ahmed-nagi-720.webp assets/img/og-image.jpg \
                       assets/cv/Ahmed_Nagi_Backend_Developer_DotNet_CV.pdf \
                       assets/cv/Ahmed_Nagi_Backend_Developer_Laravel_CV.pdf robots.txt sitemap.xml; do

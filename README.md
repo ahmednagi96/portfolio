@@ -2,7 +2,7 @@
 
 Personal portfolio of Ahmed Nagi Khafagi, backend developer in Dubai (ASP.NET Core and Laravel).
 
-The site is hand-written HTML, CSS and JavaScript: no framework, no build step and no trackers. It weighs about 150 KB on first load and uses only relative links, so it works at the root of a domain or under any sub-path such as `http://<server-ip>/portfolio/`.
+The site is hand-written HTML, CSS and JavaScript: no framework, no build step and no trackers. Motion uses GSAP (ScrollTrigger and SplitText), vendored into the repo so it works under a strict `script-src 'self'` Content Security Policy, and every animation is turned off for visitors who ask for reduced motion. The first load is about 170 KB with gzip, and the site uses only relative links, so it works at the root of a domain or under any sub-path such as `http://<server-ip>/portfolio/`.
 
 ## What is on the page
 
@@ -18,8 +18,10 @@ The site is hand-written HTML, CSS and JavaScript: no framework, no build step a
 site/                    the website (deploy only this folder)
   index.html
   assets/css/site.css
-  assets/js/site.js      menu, copy email, career bars, checkout saga demo
-  assets/fonts/          Archivo variable font (self-hosted, latin subset)
+  assets/js/boot.js      runs before first paint; shows everything if the motion script fails
+  assets/js/site.js      menu, scroll progress, hero intro, data-flow canvas, reveals, counters, career bars, checkout saga demo
+  assets/vendor/         GSAP 3.13.0 core, ScrollTrigger and SplitText (free GSAP standard license)
+  assets/fonts/          Geist and Geist Mono variable fonts (self-hosted, latin subset, SIL Open Font License)
   assets/img/            photo (AVIF and WebP), Open Graph image, icons
   assets/cv/             the two CVs as PDF
 scripts/build.sh         copies site/ to dist/ and adds the canonical URL, robots.txt and sitemap.xml
