@@ -156,9 +156,6 @@
     root.classList.add('js-ready');
 
     const heroTitle = $('#hero-h');
-    const card = $('.event-card');
-    const cardRows = card ? $$('.ec-list li', card) : [];
-    if (card) gsap.set(card, { autoAlpha: 0, y: 18 });
 
     const playIntro = () => {
       const tl = gsap.timeline();
@@ -170,27 +167,11 @@
       } else if (heroTitle) {
         tl.fromTo(heroTitle, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0 }, 0.08);
       }
-      tl.fromTo(['.hero .lead', '.hero .cta-row', '.hero .aside'], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, 0.4)
+      tl.fromTo(['.hero .lead', '.hero .cta-row'], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, 0.4)
         .fromTo('.hero-fig', { autoAlpha: 0, clipPath: 'inset(100% 0% 0% 0% round 18px 18px 0 0)' }, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 18px 18px 0 0)', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' }, 0.15)
         .fromTo('.hero-fig img', { scale: 1.08, y: 40 }, { scale: 1, y: 0, duration: 1.6, ease: 'expo.out' }, 0.2)
         .fromTo('.titleblock', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 0.65)
         .from('.titleblock > div', { autoAlpha: 0, y: 10, stagger: 0.06, duration: 0.5 }, 0.75);
-      if (card) tl.to(card, { autoAlpha: 1, y: 0, duration: 0.8, onComplete: loopCard }, 1.0);
-    };
-
-    /* The event card replays the checkout saga on a loop */
-    const loopCard = () => {
-      if (!cardRows.length) return;
-      const codes = cardRows.map((li) => li.querySelector('code'));
-      const marks = cardRows.map((li) => li.querySelector('span'));
-      const loop = gsap.timeline({ repeat: -1, repeatDelay: 0.4 });
-      loop.set(codes, { opacity: 0.35 }).set(marks, { autoAlpha: 0, x: -6 });
-      cardRows.forEach((li, i) => {
-        loop.to(codes[i], { opacity: 1, duration: 0.3 }, 0.25 + i * 0.75)
-          .to(marks[i], { autoAlpha: 1, x: 0, duration: 0.4 }, 0.45 + i * 0.75);
-      });
-      loop.to([codes, marks], { opacity: 0.35, duration: 0.5 }, '+=2.2');
-      ScrollTrigger.create({ trigger: card, start: 'top bottom', end: 'bottom top', onToggle: (self) => (self.isActive ? loop.play() : loop.pause()) });
     };
 
     const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]) : Promise.resolve();
