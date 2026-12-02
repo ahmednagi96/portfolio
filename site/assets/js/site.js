@@ -96,16 +96,20 @@
       flow.width = Math.round(W * dpr); flow.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    /* Two accents: signal cyan and violet */
+    const COLORS = ['94, 231, 240', '183, 163, 255'];
+    let flip = 0;
+    const pick = () => COLORS[(flip++) % COLORS.length];
     const spawn = () => {
       const dir = Math.random() < 0.5 ? 1 : -1;
       if (Math.random() < 0.55) {
         const rows = Math.max(1, Math.floor(H / STEP));
         const y = (1 + Math.floor(Math.random() * rows)) * STEP - 0.5;
-        pulses.push({ x: dir > 0 ? -20 : W + 20, y, vx: dir * (90 + Math.random() * 110), vy: 0, len: 50 + Math.random() * 80 });
+        pulses.push({ x: dir > 0 ? -20 : W + 20, y, vx: dir * (90 + Math.random() * 110), vy: 0, len: 50 + Math.random() * 80, c: pick() });
       } else {
         const cols = Math.max(1, Math.floor(W / STEP));
         const x = (1 + Math.floor(Math.random() * cols)) * STEP - 0.5;
-        pulses.push({ x, y: dir > 0 ? -20 : H + 20, vx: 0, vy: dir * (80 + Math.random() * 90), len: 40 + Math.random() * 70 });
+        pulses.push({ x, y: dir > 0 ? -20 : H + 20, vx: 0, vy: dir * (80 + Math.random() * 90), len: 40 + Math.random() * 70, c: pick() });
       }
     };
     const frame = (t) => {
@@ -120,12 +124,12 @@
         const tx = p.x - Math.sign(p.vx) * p.len;
         const ty = p.y - Math.sign(p.vy) * p.len;
         const g = ctx.createLinearGradient(tx, ty, p.x, p.y);
-        g.addColorStop(0, 'rgba(156, 240, 255, 0)');
-        g.addColorStop(1, 'rgba(156, 240, 255, 0.85)');
+        g.addColorStop(0, 'rgba(' + p.c + ', 0)');
+        g.addColorStop(1, 'rgba(' + p.c + ', 0.9)');
         ctx.strokeStyle = g;
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(p.x, p.y); ctx.stroke();
-        ctx.fillStyle = 'rgba(225, 250, 255, 0.95)';
+        ctx.fillStyle = 'rgba(' + p.c + ', 1)';
         ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
         if (p.x < -200 || p.x > W + 200 || p.y < -200 || p.y > H + 200) pulses.splice(i, 1);
       }
