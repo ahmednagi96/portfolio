@@ -1,0 +1,27 @@
+# Site block for a server that already runs Caddy (Docker Compose) in front of another app.
+# Append to the existing Caddyfile and mount the built site:
+#   volumes:
+#     - /home/deploy/portfolio-www:/srv/portfolio:ro
+# Build on the server:
+#   OUT_DIR=$HOME/portfolio-www/current sh scripts/build.sh https://ahmed-nagi.pro
+# The parent folder is mounted (not "current") so a rebuild, which replaces "current", stays visible.
+
+ahmed-nagi.pro {
+	root * /srv/portfolio/current
+	encode zstd gzip
+	file_server
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+	}
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=604800"
+}
+
+www.ahmed-nagi.pro {
+	redir https://ahmed-nagi.pro{uri} permanent
+}

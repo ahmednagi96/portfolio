@@ -65,3 +65,15 @@ When a domain is ready, run the build again with the new URL so the canonical li
 ## Updating content
 
 All text lives in `site/index.html`. To replace a CV, overwrite the PDF in `site/assets/cv/` with the same file name. The checkout demo steps are data in `site/assets/js/site.js` (`SCENARIOS`).
+
+## Live site: ahmed-nagi.pro (Caddy)
+
+The live server already runs Caddy in Docker Compose for another app, so the portfolio is one more site block. See `deploy/caddy/portfolio.Caddyfile`.
+
+Update the live site after a change is merged:
+
+```sh
+cd ~/portfolio && git pull && OUT_DIR=$HOME/portfolio-www/current sh scripts/build.sh https://ahmed-nagi.pro
+```
+
+No Caddy restart is needed for content changes.
