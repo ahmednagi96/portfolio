@@ -77,3 +77,6 @@ jobs:
 
       - name: Check the live site
         run: curl -fsS https://ahmed-nagi.pro/ | grep -q "Ahmed Nagi"
+        
+      - name: Keep the last 5 releases
+        run: ssh "$SERVER" "cd /srv/portfolio/releases && ls -1t | tail -n +6 | xargs -r rm -rf --"       
