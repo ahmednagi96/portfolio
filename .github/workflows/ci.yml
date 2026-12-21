@@ -44,3 +44,36 @@ jobs:
           done
           curl -fsSI http://localhost:8080/portfolio/ | grep -qi "content-security-policy"
           echo "Site serves correctly under /portfolio/"
+
+  deploy:
+    name: Deploy
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: deploy-portfolio
+    env:
+      SERVER: portfolio-deploy@13.140.223.133
+      RELEASE: ${{ github.sha }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Build the site
+        run: sh scripts/build.sh https://ahmed-nagi.pro
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Upload the new release
+        run: rsync -a dist/ "$SERVER:/srv/portfolio/releases/$RELEASE/"
+
+      - name: Switch to the new release
+        run: ssh "$SERVER" "cd /srv/portfolio && ln -sfn releases/$RELEASE current.tmp && mv -T current.tmp current"
+
+      - name: Check the live site
+        run: curl -fsS https://ahmed-nagi.pro/ | grep -q "Ahmed Nagi"
